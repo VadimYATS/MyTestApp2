@@ -1,0 +1,41 @@
+@model TestTaskApp.Models.User
+
+@{
+    ViewData["Title"] = "Детали пользователя";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <h4>Информация о пользователе</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">ID</dt>
+                <dd class="col-sm-9">@Model.Id</dd>
+                
+                <dt class="col-sm-3">Имя</dt>
+                <dd class="col-sm-9">@Model.FirstName</dd>
+                
+                <dt class="col-sm-3">Фамилия</dt>
+                <dd class="col-sm-9">@Model.LastName</dd>
+                
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Model.Email</dd>
+                
+                <dt class="col-sm-3">Роль</dt>
+                <dd class="col-sm-9">@Model.Role</dd>
+                
+                <dt class="col-sm-3">Телефоны</dt>
+                <dd class="col-sm-9">
+                    @foreach (var phone in Model.Phones)
+                    {
+                        <div>@phone.Number (@phone.PhoneType)</div>
+                    }
+                </dd>
+            </dl>
+            
+            <a asp-action="Index" class="btn btn-secondary">Назад</a>
+        </div>
+    </div>
+</div>

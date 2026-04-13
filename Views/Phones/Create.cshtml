@@ -1,0 +1,40 @@
+@model TestTaskApp.Models.Phone
+
+@{
+    ViewData["Title"] = "Добавить телефон";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4>Добавить телефон</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <input type="hidden" asp-for="UserId" />
+                        
+                        <div class="mb-3">
+                            <label asp-for="Number" class="form-label"></label>
+                            <input asp-for="Number" class="form-control" placeholder="+7 (XXX) XXX-XX-XX" />
+                            <span asp-validation-for="Number" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="PhoneType" class="form-label"></label>
+                            <select asp-for="PhoneType" class="form-select">
+                                <option value="Мобильный">Мобильный</option>
+                                <option value="Домашний">Домашний</option>
+                                <option value="Рабочий">Рабочий</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success">Добавить</button>
+                        <a asp-action="Edit" asp-controller="Users" asp-route-id="@ViewBag.UserId" class="btn btn-secondary">Отмена</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

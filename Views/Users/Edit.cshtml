@@ -1,0 +1,86 @@
+@model TestTaskApp.Models.User
+
+@{
+    ViewData["Title"] = "Редактировать пользователя";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h4>Редактировать пользователя</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit">
+                        <input type="hidden" asp-for="Id" />
+                        
+                        <div class="mb-3">
+                            <label asp-for="FirstName" class="form-label"></label>
+                            <input asp-for="FirstName" class="form-control" />
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="LastName" class="form-label"></label>
+                            <input asp-for="LastName" class="form-control" />
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Role" class="form-label"></label>
+                            <select asp-for="Role" class="form-select">
+                                <option value="User">User</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                        <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4>Телефоны</h4>
+                </div>
+                <div class="card-body">
+                    <a asp-controller="Phones" asp-action="Create" asp-route-userId="@Model.Id" class="btn btn-sm btn-success mb-3">
+                        + Добавить телефон
+                    </a>
+                    
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Номер</th>
+                                <th>Тип</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var phone in Model.Phones)
+                            {
+                                <tr>
+                                    <td>@phone.Number</td>
+                                    <td>@phone.PhoneType</td>
+                                    <td>
+                                        <a asp-controller="Phones" asp-action="Edit" asp-route-id="@phone.Id" class="btn btn-sm btn-warning">✏️</a>
+                                        <form asp-controller="Phones" asp-action="Delete" asp-route-id="@phone.Id" method="post" style="display:inline">
+                                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Удалить телефон?')">🗑️</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

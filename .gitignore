@@ -1,0 +1,79 @@
+## .NET Core
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.vs/
+.vs/
+TestResults/
+*.db
+*.sqlite
+*.sqlite3
+
+## User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+## Visual Studio
+.vs/
+*.swp
+*.tmp
+*.tmp_proj
+*.log
+*.tlog
+*.manifest
+*.bak
+*.pidb
+*.heapsnapshot
+*.vsp
+*.dotCover
+*.coverage
+*.coveragexml
+*.cache
+*.trx
+
+## Environment files
+.env
+appsettings.Development.json
+appsettings.Production.json
+
+## IDE
+.idea/
+*.sln.iml
+.vscode/
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+## Docker
+*.pid
+*.pid.lock
+
+## macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
